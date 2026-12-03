@@ -51,6 +51,6 @@ src/
 ## Docker
 
 ```bash
-docker build -t agentic-online-shop-client-vue:2.0.0 .
-docker run --rm -p 5174:80 agentic-online-shop-client-vue:2.0.0
+docker build -t agentic-online-shop-client-vue:2.1.0 .
+docker run --rm -p 5174:80 agentic-online-shop-client-vue:2.1.0
 ```
