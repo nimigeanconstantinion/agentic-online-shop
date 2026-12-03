@@ -13,3 +13,33 @@ server {
         return 200 "online-shop: /api/ /api/assistant/ /mcp /.well-known/ /swagger-ui.html (ADMIN) /grafana/ (ADMIN) /realms/\n";
     }
 }
+
+server {
+    listen 5173;
+    set $client_upstream http://client:80;
+
+    location / {
+        proxy_pass $client_upstream;
+        proxy_set_header Host $host;
+    }
+}
+
+server {
+    listen 4200;
+    set $client_angular_upstream http://client-angular:80;
+
+    location / {
+        proxy_pass $client_angular_upstream;
+        proxy_set_header Host $host;
+    }
+}
+
+server {
+    listen 5174;
+    set $client_vue_upstream http://client-vue:80;
+
+    location / {
+        proxy_pass $client_vue_upstream;
+        proxy_set_header Host $host;
+    }
+}

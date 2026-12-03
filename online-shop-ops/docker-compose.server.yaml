@@ -1,10 +1,4 @@
 services:
-  mysql:
-    ports: !reset []
-
-  pgvector:
-    ports: !reset []
-
   keycloak:
     environment:
       KC_HOSTNAME: https://${PUBLIC_HOST:?set PUBLIC_HOST in .env}
@@ -44,6 +38,8 @@ services:
         -addext "subjectAltName=DNS:${PUBLIC_HOST},DNS:${REACT_HOST},DNS:${ANGULAR_HOST},DNS:${VUE_HOST}"
     volumes:
       - tls:/tls
+    networks:
+      - edge
 
   certbot:
     image: certbot/certbot:v5.10.0
@@ -52,6 +48,8 @@ services:
       - letsencrypt:/etc/letsencrypt
       - tls:/tls
       - acme-webroot:/var/www/certbot
+    networks:
+      - edge
 
   nginx:
     environment:
@@ -59,7 +57,8 @@ services:
       REACT_HOST: ${REACT_HOST}
       ANGULAR_HOST: ${ANGULAR_HOST}
       VUE_HOST: ${VUE_HOST}
-    ports:
+    ports: !override
+      - "80:80"
       - "443:443"
     volumes:
       - ./nginx/templates/server.conf.template:/etc/nginx/templates/default.conf.template:ro
@@ -77,19 +76,16 @@ services:
         condition: service_started
 
   client:
-    ports: !reset []
     configs:
       - source: client-config
         target: /usr/share/nginx/html/config.json
 
   client-angular:
-    ports: !reset []
     configs:
       - source: client-config
         target: /usr/share/nginx/html/config.json
 
   client-vue:
-    ports: !reset []
     configs:
       - source: client-config
         target: /usr/share/nginx/html/config.json
