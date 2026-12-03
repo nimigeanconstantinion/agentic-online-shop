@@ -361,15 +361,15 @@ Compose-ul doar trage imaginile. Construirea și publicarea (amd64 + arm64) se f
 
 ```bash
 docker buildx build --platform linux/amd64,linux/arm64 --push \
-  -t bogdandanielioan/agentic-online-shop-api:2.0.0 online-shop-api
+  -t bogdandanielioan/agentic-online-shop-api:2.1.0 online-shop-api
 docker buildx build --platform linux/amd64,linux/arm64 --push \
-  -t bogdandanielioan/agentic-online-shop-ai:2.0.0 -f online-shop-ai/Dockerfile .
+  -t bogdandanielioan/agentic-online-shop-ai:2.1.0 -f online-shop-ai/Dockerfile .
 docker buildx build --platform linux/amd64,linux/arm64 --push \
-  -t bogdandanielioan/agentic-online-shop-client:2.0.0 online-shop-client-react
+  -t bogdandanielioan/agentic-online-shop-client:2.1.0 online-shop-client-react
 docker buildx build --platform linux/amd64,linux/arm64 --push \
-  -t bogdandanielioan/agentic-online-shop-client-angular:2.0.0 online-shop-client-angular
+  -t bogdandanielioan/agentic-online-shop-client-angular:2.1.0 online-shop-client-angular
 docker buildx build --platform linux/amd64,linux/arm64 --push \
-  -t bogdandanielioan/agentic-online-shop-client-vue:2.0.0 online-shop-client-vue
+  -t bogdandanielioan/agentic-online-shop-client-vue:2.1.0 online-shop-client-vue
 ```
 
 Versiunea imaginilor e tagul din `docker-compose.yaml`; la o versiune nouă se schimbă acolo, apoi se pune tagul git. Imaginile celor trei clienți citesc adresele API-ului, ale serviciului AI și ale Keycloak la pornire, din `/config.json`; nu există variabile de build. Pe server se montează un `config.json` propriu peste `/usr/share/nginx/html/config.json` (`docker-compose.server.yaml` o face, vezi „Pe un server cu HTTPS”).
@@ -379,11 +379,11 @@ Actualizarea unei stive pornite, după o versiune nouă: `docker compose pull &&
 Pentru o rulare locală din sursă construiești imaginile pentru platforma ta, din rădăcina repo-ului, cu aceleași taguri, și compose-ul le folosește în loc să le tragă (`pull_policy: missing`, implicit); `up` îl rulezi din `online-shop-ops`:
 
 ```bash
-docker build -t bogdandanielioan/agentic-online-shop-api:2.0.0 online-shop-api
-docker build -t bogdandanielioan/agentic-online-shop-ai:2.0.0 -f online-shop-ai/Dockerfile .
-docker build -t bogdandanielioan/agentic-online-shop-client:2.0.0 online-shop-client-react
-docker build -t bogdandanielioan/agentic-online-shop-client-angular:2.0.0 online-shop-client-angular
-docker build -t bogdandanielioan/agentic-online-shop-client-vue:2.0.0 online-shop-client-vue
+docker build -t bogdandanielioan/agentic-online-shop-api:2.1.0 online-shop-api
+docker build -t bogdandanielioan/agentic-online-shop-ai:2.1.0 -f online-shop-ai/Dockerfile .
+docker build -t bogdandanielioan/agentic-online-shop-client:2.1.0 online-shop-client-react
+docker build -t bogdandanielioan/agentic-online-shop-client-angular:2.1.0 online-shop-client-angular
+docker build -t bogdandanielioan/agentic-online-shop-client-vue:2.1.0 online-shop-client-vue
 cd online-shop-ops && docker compose up -d
 ```
 
